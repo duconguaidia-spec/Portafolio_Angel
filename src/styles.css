@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f8f2;
+  --surface: #fdfcf7;
+  --section: #f2f2e8;
+  --ink: #17291f;
+  --forest: #213b2e;
+  --olive: #4d643a;
+  --muted: #4c574d;
+  --soft-green: #e9eddd;
+  --accent: #e0eab9;
+  --line: #d9ddd0;
+  --line-strong: #aebba9;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: var(--sans);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+app-root { display: block; }
+a { color: inherit; }
+button, summary, a { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
+#contenido:focus { outline: none; }
+
+.shell { width: min(100% - clamp(2rem, 7vw, 7rem), 73rem); margin-inline: auto; }
+.section-space { padding-block: clamp(2.65rem, 5.8vw, 5.1rem); }
+h2 { margin: 0; font: 600 clamp(2.2rem, 4.6vw, 3.45rem)/1.05 var(--serif); letter-spacing: -.05em; }
+.eyebrow { color: var(--olive); font-weight: 800; font-size: .82rem; letter-spacing: .085em; text-transform: uppercase; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.85rem; padding: .58rem .91rem; border: 1px solid transparent; border-radius: .46rem; text-decoration: none; font-weight: 700; font-size: .94rem; transition: background-color .18s, border-color .18s; }
+.button-primary { background: var(--forest); color: white; }
+.button-primary:hover { background: #395540; }
+.button-outline { border-color: var(--line-strong); color: var(--forest); }
+.button-outline:hover { background: var(--soft-green); }
+.tags { display: flex; flex-wrap: wrap; gap: .36rem; padding: 0; margin: 0; list-style: none; }
+.tags li { padding: .2rem .48rem; border-radius: .3rem; background: var(--soft-green); color: var(--forest); font-size: .82rem; font-weight: 650; }
+
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; top: .7rem; left: .7rem; z-index: 10; padding: .6rem 1rem; background: var(--paper); border-radius: .35rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

@@ -1,0 +1,32 @@
+@let entry = project();
+<article class="shell section-space project-detail">
+  <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <a routerLink="/" fragment="proyectos">Proyectos</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ entry.title }}</span>
+  </nav>
+  <header class="detail-header" [class.with-cover]="entry.cover">
+    <div>
+      <p class="eyebrow">{{ entry.category }}</p>
+      <h1>{{ entry.title }}</h1>
+      <p class="subtitle">{{ entry.subtitle }}</p>
+      <p class="summary">{{ entry.summary }}</p>
+      <ul class="tags" aria-label="Tecnologías del proyecto">
+        @for (item of entry.stack; track item) { <li>{{ item }}</li> }
+      </ul>
+    </div>
+    @if (entry.cover; as cover) { <app-project-cover [cover]="cover" /> }
+  </header>
+  <div class="detail-sections">
+    @for (section of entry.sections; track section.title) {
+      <section>
+        <h2>{{ section.title }}</h2>
+        <p>{{ section.body }}</p>
+      </section>
+    }
+  </div>
+  <nav class="detail-nav" aria-label="Explorar proyectos">
+    <a class="button button-outline" routerLink="/" fragment="proyectos">Ver todos los proyectos</a>
+    <a class="button button-primary" [routerLink]="['/proyectos', nextProject().id]">Siguiente · {{ nextProject().title }}</a>
+  </nav>
+</article>

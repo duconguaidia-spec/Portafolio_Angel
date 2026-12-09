@@ -1,0 +1,21 @@
+@let entry = project();
+<article class="project-card" [class.featured]="entry.cover">
+  @if (entry.cover; as cover) {
+    <app-project-cover [cover]="cover" />
+  }
+  <div class="card-body">
+    <div class="card-category">
+      @if (!entry.cover) {
+        <span class="category-icon"><app-icon [name]="icons[entry.category]" /></span>
+      }
+      <span class="eyebrow">{{ entry.category }}</span>
+    </div>
+    <h3><a [routerLink]="['/proyectos', entry.id]">{{ entry.title }}</a></h3>
+    <p>{{ entry.summary }}</p>
+    <ul class="tags" aria-label="Tecnologías del proyecto">
+      @for (item of entry.stack.slice(0, entry.cover ? 4 : 3); track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
+</article>

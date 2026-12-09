@@ -1,0 +1,19 @@
+.project-detail { min-height: 72vh; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.8rem; color: var(--muted); font-size: .9rem; }
+.breadcrumb a { color: var(--olive); text-underline-offset: .2em; }
+.detail-header { margin-bottom: clamp(1.5rem, 5vw, 3rem); }
+.detail-header.with-cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem 3rem; }
+.detail-header .eyebrow { margin: 0 0 .55rem; }
+h1 { margin: 0; font: 600 clamp(2.8rem, 6vw, 5.1rem)/1.05 var(--serif); letter-spacing: -.05em; }
+.subtitle { margin: .6rem 0 0; color: var(--olive); font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 700; }
+.summary { max-width: 39rem; margin: .7rem 0 1rem; color: var(--muted); }
+app-project-cover { border-radius: .72rem; overflow: hidden; }
+.detail-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.detail-sections section { padding: 1.2rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.detail-sections h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); letter-spacing: -.03em; }
+.detail-sections p { margin: .65rem 0 0; color: var(--muted); }
+.detail-nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+@media (max-width: 640px) {
+  .detail-header.with-cover, .detail-sections { grid-template-columns: 1fr; }
+}

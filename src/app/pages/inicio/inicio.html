@@ -1,0 +1,97 @@
+<section id="inicio" class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <p class="eyebrow hero-role">{{ profile.role }}</p>
+    <h1 id="hero-title">{{ profile.firstNames }}<br><span>{{ profile.lastNames }}</span></h1>
+    <p class="hero-description">{{ profile.introduction }}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" routerLink="/" fragment="proyectos">Explorar proyectos</a>
+      <a class="button button-outline" routerLink="/" fragment="trayectoria">Sobre mí</a>
+    </div>
+  </div>
+  <figure class="hero-image">
+    <img src="images/llanos-casanare.webp" alt="Paisaje ilustrativo de los Llanos Orientales al amanecer" width="1280" height="853" fetchpriority="high">
+    <figcaption><app-icon name="pin" /> {{ profile.location }}</figcaption>
+  </figure>
+</section>
+
+<div class="focus-strip">
+  <ul class="shell focus-list" aria-label="Áreas de trabajo">
+    <li><app-icon name="layers" /> Desarrollo web full-stack</li>
+    <li><app-icon name="database" /> APIs y microservicios</li>
+    <li><app-icon name="chip" /> IoT y electrónica</li>
+  </ul>
+</div>
+
+<section id="proyectos" class="work section-space" aria-labelledby="work-title">
+  <div class="shell">
+    <div class="work-heading">
+      <div>
+        <h2 id="work-title">Proyectos</h2>
+        <p>Aplicaciones, servicios y prototipos que he desarrollado.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
+        @for (filter of filters; track filter) {
+          <button type="button" [attr.aria-pressed]="category() === filter" (click)="category.set(filter)">{{ filter }}</button>
+        }
+      </div>
+    </div>
+    <p class="sr-only" role="status">{{ projects().length }} proyectos en {{ category() === 'Todos' ? 'todas las categorías' : category() }}</p>
+    <div class="project-grid">
+      @for (project of projects(); track project.id) {
+        <app-project-card [project]="project" [class.with-cover]="project.cover" />
+      }
+    </div>
+  </div>
+</section>
+
+<section id="tecnologias" class="shell section-space" aria-labelledby="tech-title">
+  <h2 id="tech-title">Tecnologías</h2>
+  <div class="tech-grid">
+    @for (group of technologies; track group.title) {
+      <article class="tech-group">
+        <span class="tech-icon"><app-icon [name]="group.icon" /></span>
+        <h3>{{ group.title }}</h3>
+        <ul class="tags">
+          @for (item of group.items; track item) { <li>{{ item }}</li> }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<section id="trayectoria" class="journey section-space" aria-labelledby="journey-title">
+  <div class="shell journey-layout">
+    <div class="about">
+      <h2 id="journey-title">Mi trayectoria</h2>
+      <p>{{ profile.biography }}</p>
+      <p>Además del desarrollo, preparo documentación técnica con APA 7 y hago presentaciones sobre Scrum y XML/JSON. Me interesa conocer gente y explorar oportunidades para trabajar o viajar al exterior.</p>
+      <div class="language"><app-icon name="globe" /> {{ profile.languages }}</div>
+      <details class="language-practice">
+        <summary>Práctica de inglés</summary>
+        <p>He practicado el presente simple, el pasado simple y el futuro con <em>will</em>, además de gerundios, preposiciones y vocabulario. Hice exposiciones orales, un tríptico sobre mi rutina diaria y cartas a mi yo del futuro.</p>
+      </details>
+    </div>
+    <div class="education">
+      <h3>Formación académica</h3>
+      <ol class="education-list">
+        @for (entry of education; track entry.title) {
+          <li>
+            <div class="education-meta"><span>{{ entry.school }}</span><span>{{ entry.period }}</span></div>
+            <h4>{{ entry.title }}</h4>
+            @if (entry.summary) { <p>{{ entry.summary }}</p> }
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact section-space" aria-labelledby="contact-title">
+  <div class="shell contact-inner">
+    <div>
+      <h2 id="contact-title">Contacto</h2>
+      <p>Escríbeme si quieres conversar sobre un proyecto o una oportunidad profesional.</p>
+    </div>
+    <a class="button contact-button" [href]="'mailto:' + profile.email"><app-icon name="mail" /> {{ profile.email }}</a>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+:host { display: block; position: sticky; inset-block-start: 0; z-index: 5; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.brand { display: inline-flex; align-items: center; gap: .68rem; text-decoration: none; font-weight: 800; font-size: 1.01rem; white-space: nowrap; }
+.brand-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; background: var(--forest); color: var(--accent); font: bold 1rem var(--serif); border-radius: .5rem; }
+.header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.65rem; }
+.header-nav a { text-decoration: none; font-size: .91rem; font-weight: 650; color: var(--muted); }
+.header-nav a:hover, .header-nav a.active { color: var(--forest); text-decoration: underline; text-underline-offset: .35em; }
+.header-nav .contact-link { border: 1px solid var(--line-strong); border-radius: .45rem; padding: .4rem .9rem; color: var(--forest); }
+.header-nav .contact-link:hover, .header-nav .contact-link.active { background: var(--soft-green); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .header-inner { min-height: 0; align-items: flex-start; flex-direction: column; gap: .62rem; padding-block: .65rem; }
+  .brand-mark { width: 1.9rem; height: 1.9rem; }
+  .header-nav { width: 100%; gap: .4rem 1rem; }
+  .header-nav a { font-size: .88rem; }
+  .header-nav .contact-link { padding: .17rem .55rem; }
+}
