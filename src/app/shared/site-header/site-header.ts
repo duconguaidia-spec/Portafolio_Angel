@@ -1,14 +1,18 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Icon } from '../icon/icon';
+import { MotionPreference } from '../motion/motion-preference';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, Icon],
   templateUrl: './site-header.html',
   styleUrl: './site-header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SiteHeader {
+  protected readonly motion = inject(MotionPreference);
+
   protected readonly links = [
     { anchor: 'proyectos', label: 'Proyectos' },
     { anchor: 'tecnologias', label: 'Tecnologías' },

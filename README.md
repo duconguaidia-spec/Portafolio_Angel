@@ -1,6 +1,6 @@
 # Portafolio de Ángel Ducon
 
-Portafolio personal en Angular 22 con cuatro proyectos, búsqueda y filtros combinables, fichas individuales, explorador de tecnologías, formación desplegable y varios canales de contacto. AgroCampo agrupa las APIs REST del SENA, la API de red social y la gestión de usuarios. La portada incluye una consola animada y la ficha de AgroCampo permite simular el flujo de una petición.
+Portafolio personal en Angular 22 con cuatro proyectos, búsqueda y filtros combinables, fichas individuales, explorador de tecnologías, formación desplegable y varios canales de contacto. AgroCampo agrupa las APIs REST del SENA, la API de red social y la gestión de usuarios. La portada incluye una consola animada y la ficha de AgroCampo permite simular el flujo de una petición. El encabezado permite pausar y reanudar las animaciones del sitio.
 
 ## Ejecutar en local
 

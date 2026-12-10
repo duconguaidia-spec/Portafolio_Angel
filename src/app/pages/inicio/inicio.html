@@ -1,6 +1,6 @@
-<section id="inicio" class="hero-band" [class.motion-paused]="motionPaused()" aria-labelledby="hero-title">
+<section id="inicio" class="hero-band" aria-labelledby="hero-title">
   <div class="shell hero">
-    <div class="hero-content">
+    <div class="hero-content" appReveal>
       <p class="eyebrow hero-role"><app-icon name="terminal" /> {{ profile.role }}</p>
       <h1 id="hero-title">{{ profile.firstNames }}<br><span>{{ profile.lastNames }}</span></h1>
       <p class="hero-description">{{ profile.introduction }}</p>
@@ -10,13 +10,10 @@
       </div>
       <p class="hero-location"><app-icon name="pin" /> {{ profile.location }}, Colombia</p>
     </div>
-    <figure class="hero-image">
-      <div class="window-bar">
+    <figure class="hero-image" [appReveal]="100">
+      <div class="window-bar" aria-hidden="true">
         <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span aria-hidden="true"><app-icon name="code" /> perfil.ts</span>
-        <button class="motion-toggle" type="button" aria-controls="terminal-feed" (click)="toggleMotion()">
-          {{ motionPaused() ? 'Reanudar animación' : 'Pausar animación' }}
-        </button>
       </div>
       <img src="images/estacion-desarrollo.webp" alt="Ilustración de una estación de desarrollo con un editor de código y una placa ESP32" width="1280" height="853" fetchpriority="high">
       <figcaption class="code-caption">
@@ -41,7 +38,7 @@
 
 <section id="proyectos" class="work section-space" aria-labelledby="work-title">
   <div class="shell">
-    <div class="work-heading">
+    <div class="work-heading" appReveal>
       <div>
         <h2 id="work-title">Proyectos</h2>
         <p>Aplicaciones, servicios y prototipos que he desarrollado.</p>
@@ -63,8 +60,8 @@
     </div>
     <p class="result-count" role="status">{{ projects().length }} {{ projects().length === 1 ? 'proyecto' : 'proyectos' }}</p>
     <div class="project-grid">
-      @for (project of projects(); track project.id) {
-        <app-project-card [project]="project" [class.with-cover]="project.cover" />
+      @for (project of projects(); track project.id; let index = $index) {
+        <app-project-card [project]="project" [class.with-cover]="project.cover" [appReveal]="(index % 3) * 75" />
       } @empty {
         <div class="empty-state">
           <p>No hay proyectos que coincidan con esta búsqueda.</p>
@@ -76,30 +73,32 @@
 </section>
 
 <section id="tecnologias" class="shell section-space" aria-labelledby="tech-title">
-  <h2 id="tech-title">Tecnologías</h2>
+  <h2 id="tech-title" appReveal>Tecnologías</h2>
   @let selected = technology();
   <div class="tech-explorer">
-    <div class="tech-controls" role="group" aria-label="Áreas de tecnología">
+    <div class="tech-controls" role="group" aria-label="Áreas de tecnología" appReveal>
       @for (group of technologies; track group.title) {
         <button type="button" [attr.aria-pressed]="selected === group" aria-controls="technology-detail" (click)="technology.set(group)">
           <app-icon [name]="group.icon" /> {{ group.title }}
         </button>
       }
     </div>
-    <article class="tech-detail" id="technology-detail" aria-labelledby="tech-detail-title">
-      <h3 id="tech-detail-title">{{ selected.title }}</h3>
-      <p>{{ selected.description }}</p>
-      <ul class="tags">
-        @for (item of selected.items; track item) { <li>{{ item }}</li> }
-      </ul>
-      <a [routerLink]="['/proyectos', selected.project]">Ver en {{ selected.projectName }}</a>
-    </article>
+    @for (group of [selected]; track group.title) {
+      <article class="tech-detail" id="technology-detail" aria-labelledby="tech-detail-title" appReveal>
+        <h3 id="tech-detail-title">{{ group.title }}</h3>
+        <p>{{ group.description }}</p>
+        <ul class="tags">
+          @for (item of group.items; track item) { <li>{{ item }}</li> }
+        </ul>
+        <a [routerLink]="['/proyectos', group.project]">Ver en {{ group.projectName }}</a>
+      </article>
+    }
   </div>
 </section>
 
 <section id="trayectoria" class="journey section-space" aria-labelledby="journey-title">
   <div class="shell journey-layout">
-    <div class="about">
+    <div class="about" appReveal>
       <h2 id="journey-title">Mi trayectoria</h2>
       <p>{{ profile.biography }}</p>
       <p>Además del desarrollo, preparo documentación técnica con APA 7 y hago presentaciones sobre Scrum y XML/JSON. Me interesa conocer gente y explorar oportunidades para trabajar o viajar al exterior.</p>
@@ -108,8 +107,8 @@
     <div class="education">
       <h3>Formación académica</h3>
       <ol class="education-list">
-        @for (entry of education; track entry.title; let first = $first) {
-          <li>
+        @for (entry of education; track entry.title; let first = $first; let index = $index) {
+          <li [appReveal]="index * 65">
             @if (entry.summary) {
               <details [open]="first">
                 <summary>
@@ -131,12 +130,12 @@
 
 <section id="contacto" class="contact section-space" aria-labelledby="contact-title">
   <div class="shell contact-inner">
-    <div>
+    <div appReveal>
       <h2 id="contact-title">Contacto</h2>
       <p>Podemos conversar sobre un proyecto de software, una colaboración o una oportunidad profesional.</p>
       <a class="button button-primary" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"><app-icon name="message" /> Abrir WhatsApp</a>
     </div>
-    <address class="contact-card">
+    <address class="contact-card" [appReveal]="110">
       <dl>
         <div class="contact-row">
           <span class="contact-icon"><app-icon name="mail" /></span>
