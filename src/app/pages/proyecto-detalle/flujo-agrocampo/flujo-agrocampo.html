@@ -1,0 +1,25 @@
+<section class="flow" aria-labelledby="flow-title">
+  <div class="flow-heading">
+    <div>
+      <h2 id="flow-title">Flujo de una petición</h2>
+      <p>Simulación de cómo AgroCampo reúne la información para su página de inicio.</p>
+    </div>
+    <button class="button button-outline" type="button" (click)="simulate()" aria-controls="flow-status">Simular petición</button>
+  </div>
+  <ol class="flow-steps">
+    @for (node of steps; track node.title; let index = $index; let last = $last) {
+      <li [class.active]="step() === index" [class.visited]="step() > index" [attr.aria-current]="step() === index ? 'step' : null">
+        <div class="flow-node">
+          <span class="flow-icon"><app-icon [name]="node.icon" /></span>
+          <div><strong>{{ node.title }}</strong><small>{{ node.detail }}</small></div>
+        </div>
+        @if (!last) {
+          <span class="flow-line" aria-hidden="true">
+            @if (step() === index + 1) { <span class="flow-packet"></span> }
+          </span>
+        }
+      </li>
+    }
+  </ol>
+  <p id="flow-status" class="flow-status" role="status"><span aria-hidden="true">›</span> {{ status() }}</p>
+</section>

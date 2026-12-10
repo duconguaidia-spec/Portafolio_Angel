@@ -1,0 +1,30 @@
+:host { display: block; margin-bottom: 1.5rem; }
+.flow { padding: clamp(1rem, 3vw, 1.55rem); border: 1px solid var(--line); border-radius: .7rem; background: var(--section); }
+.flow-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem 1.25rem; }
+.flow-heading h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+.flow-heading p { margin: .38rem 0 0; color: var(--muted); }
+.flow-steps { --node-gap: 1.45rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--node-gap); padding: 0; margin: 1rem 0; list-style: none; }
+.flow-steps li { position: relative; min-width: 0; }
+.flow-node { display: flex; align-items: center; gap: .65rem; min-height: 100%; padding: .7rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--surface); transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.flow-icon { display: grid; flex-shrink: 0; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .4rem; background: var(--accent-surface); color: var(--accent); }
+.flow-node small { display: block; margin-top: .1rem; color: var(--muted); font-size: .83rem; }
+.active .flow-node { background: var(--accent-surface); border-color: var(--accent); box-shadow: 0 0 1.2rem #70ebd526; }
+.visited .flow-node { border-color: #4f9b91; }
+.flow-line { position: absolute; inset-inline-end: calc(-1 * var(--node-gap)); top: 50%; width: var(--node-gap); height: 2px; background: var(--line-strong); }
+.visited .flow-line { background: #4f9b91; }
+.flow-packet { position: absolute; top: -.17rem; left: 0; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 .5rem var(--accent); animation: send-packet .7s ease-in-out both; }
+.flow-status { min-height: 2rem; margin: 0; padding: .35rem .55rem; border-left: 2px solid #4f9b91; background: var(--paper); color: var(--muted); font: .86rem/1.5 var(--mono); }
+.flow-status span { color: var(--accent); }
+
+@keyframes send-packet { to { left: calc(100% - .45rem); } }
+@keyframes send-packet-down { to { top: calc(100% - .45rem); } }
+
+@media (max-width: 720px) {
+  .flow-steps { grid-template-columns: 1fr; }
+  .flow-line { inset: 100% auto auto 1.81rem; width: 2px; height: var(--node-gap); }
+  .flow-packet { top: 0; left: -.17rem; animation-name: send-packet-down; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-packet { animation: none; }
+}

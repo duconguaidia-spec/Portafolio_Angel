@@ -9,6 +9,9 @@ export const routes: Routes = [
     title: 'Ángel Ducon · Portafolio',
     loadComponent: () => import('./pages/inicio/inicio').then((page) => page.Inicio),
   },
+  { path: 'proyectos/apis-rest-sena', pathMatch: 'full', redirectTo: '/proyectos/agrocampo#apis-rest-sena' },
+  { path: 'proyectos/api-red-social', pathMatch: 'full', redirectTo: '/proyectos/agrocampo#api-red-social' },
+  { path: 'proyectos/gestion-de-usuarios', pathMatch: 'full', redirectTo: '/proyectos/agrocampo#gestion-de-usuarios' },
   {
     path: 'proyectos/:id',
     resolve: {

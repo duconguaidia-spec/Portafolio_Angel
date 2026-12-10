@@ -8,9 +8,9 @@ import { SiteFooter } from './shared/site-footer/site-footer';
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader, SiteFooter],
   template: `
-    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <a class="skip-link" href="#contenido" (click)="$event.preventDefault(); content.focus()">Ir al contenido</a>
     <app-site-header />
-    <main id="contenido" tabindex="-1"><router-outlet /></main>
+    <main #content id="contenido" tabindex="-1"><router-outlet /></main>
     <app-site-footer />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
