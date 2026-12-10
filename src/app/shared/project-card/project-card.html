@@ -1,7 +1,7 @@
 @let entry = project();
 <article class="project-card" [class.featured]="entry.cover">
   @if (entry.cover; as cover) {
-    <app-project-cover [cover]="cover" />
+    <div class="card-cover"><app-project-cover [cover]="cover" /></div>
   }
   <div class="card-body">
     <div class="card-category">

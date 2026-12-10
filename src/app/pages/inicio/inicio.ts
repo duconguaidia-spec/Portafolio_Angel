@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { EDUCATION, PROFILE, TECHNOLOGIES } from '../../data/profile.data';
 import { PROJECT_CATEGORIES, PROJECTS, ProjectCategory } from '../../data/projects.data';
 import { Icon } from '../../shared/icon/icon';
+import { Reveal } from '../../shared/motion/reveal';
 import { ProjectCard } from '../../shared/project-card/project-card';
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, Icon, ProjectCard],
+  imports: [RouterLink, Icon, ProjectCard, Reveal],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,7 +22,6 @@ export class Inicio {
   protected readonly search = signal('');
   protected readonly technology = signal<(typeof TECHNOLOGIES)[number]>(TECHNOLOGIES[0]);
   protected readonly copyStatus = signal('');
-  protected readonly motionPaused = signal(false);
   protected readonly whatsappUrl = `https://wa.me/${PROFILE.phoneNumber.slice(1)}`;
   protected readonly focusAreas = [
     { label: 'Desarrollo full-stack', category: 'Full-stack', icon: 'layers' },
@@ -48,10 +48,6 @@ export class Inicio {
   protected showProjects(category: ProjectCategory | 'Todos'): void {
     this.category.set(category);
     this.search.set('');
-  }
-
-  protected toggleMotion(): void {
-    this.motionPaused.update((paused) => !paused);
   }
 
   protected async copyEmail(): Promise<void> {
