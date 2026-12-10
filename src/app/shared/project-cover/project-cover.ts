@@ -1,34 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-project-cover',
-  imports: [Icon],
   template: `
     @if (cover() === 'agrocampo') {
-      <div class="cover agro" aria-hidden="true">
-        <div class="agro-preview">
-          <div class="preview-bar"><span></span><strong>AgroCampo</strong></div>
-          <div class="preview-grid">
-            <img class="preview-map" src="images/agrocampo.webp" alt="" loading="lazy">
-            <div class="preview-stats">
-              <span>Sector agropecuario</span>
-              <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <div class="preview-line"></div>
-        </div>
-      </div>
+      <img class="cover" src="images/agrocampo-inicio.jpg" width="1355" height="623" loading="lazy"
+        alt="Captura del inicio de AgroCampo con el menú y la presentación de la plataforma agropecuaria">
     } @else {
-      <div class="cover iot" aria-hidden="true">
-        <div class="iot-flow">
-          <div class="iot-node"><app-icon name="layers" /><span>Sensores</span></div>
-          <div class="iot-line"></div>
-          <div class="iot-node iot-board"><app-icon name="chip" /><span>ESP32</span></div>
-          <div class="iot-line"></div>
-          <div class="iot-node"><app-icon name="globe" /><span>MQTT</span></div>
-        </div>
-      </div>
+      <img class="cover" src="images/prototipo-esp32.webp" width="1355" height="621" loading="lazy"
+        alt="Recreación de la maqueta MicroCultivos con dos camas de cultivo, tuberías de riego, depósito de agua y una placa ESP32 con sensores">
     }
   `,
   styleUrl: './project-cover.css',

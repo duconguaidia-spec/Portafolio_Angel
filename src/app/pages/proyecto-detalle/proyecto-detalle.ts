@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { PROJECTS, Project } from '../../data/projects.data';
 import { ProjectCover } from '../../shared/project-cover/project-cover';
+import { FlujoAgrocampo } from './flujo-agrocampo/flujo-agrocampo';
 
 @Component({
   selector: 'app-proyecto-detalle',
-  imports: [RouterLink, ProjectCover],
+  imports: [RouterLink, ProjectCover, FlujoAgrocampo],
   templateUrl: './proyecto-detalle.html',
   styleUrl: './proyecto-detalle.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

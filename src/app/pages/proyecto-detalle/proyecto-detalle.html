@@ -15,16 +15,42 @@
         @for (item of entry.stack; track item) { <li>{{ item }}</li> }
       </ul>
     </div>
-    @if (entry.cover; as cover) { <app-project-cover [cover]="cover" /> }
+    @if (entry.cover; as cover) {
+      <figure class="project-visual">
+        <app-project-cover [cover]="cover" />
+        <figcaption>{{ cover === 'finca' ? 'Recreación realista de la maqueta de MicroCultivos' : 'Página de inicio de AgroCampo' }}</figcaption>
+      </figure>
+    }
   </header>
+  @if (entry.id === 'agrocampo') { <app-flujo-agrocampo /> }
   <div class="detail-sections">
     @for (section of entry.sections; track section.title) {
-      <section>
+      <section [attr.id]="section.anchor">
         <h2>{{ section.title }}</h2>
         <p>{{ section.body }}</p>
       </section>
     }
   </div>
+  @if (entry.result; as result) {
+    <section class="project-result" aria-labelledby="project-result-title">
+      <h2 id="project-result-title">{{ result.title }}</h2>
+      <p class="result-description">{{ result.description }}</p>
+      <figure class="result-figure">
+        <img [src]="result.image" [alt]="result.imageAlt" width="1800" height="842" loading="lazy">
+        <figcaption><a [href]="result.image" target="_blank" rel="noopener">Ver captura a tamaño completo</a></figcaption>
+      </figure>
+      <dl class="result-readings" aria-label="Lecturas simuladas">
+        @for (reading of result.readings; track reading.label) {
+          <div>
+            <dt>{{ reading.label }}</dt>
+            <dd class="reading-value">{{ reading.value }}</dd>
+            <dd class="reading-detail">{{ reading.detail }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="result-note">{{ result.note }}</p>
+    </section>
+  }
   <nav class="detail-nav" aria-label="Explorar proyectos">
     <a class="button button-outline" routerLink="/" fragment="proyectos">Ver todos los proyectos</a>
     <a class="button button-primary" [routerLink]="['/proyectos', nextProject().id]">Siguiente · {{ nextProject().title }}</a>

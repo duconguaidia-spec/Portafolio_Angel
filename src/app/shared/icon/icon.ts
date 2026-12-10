@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type IconName = 'code' | 'database' | 'chip' | 'tools' | 'pin' | 'mail' | 'layers' | 'globe';
+export type IconName = 'code' | 'database' | 'chip' | 'tools' | 'pin' | 'mail' | 'layers' | 'globe' |
+  'terminal' | 'search' | 'copy' | 'phone' | 'message' | 'close';
 
 @Component({
   selector: 'app-icon',
@@ -26,6 +27,12 @@ export type IconName = 'code' | 'database' | 'chip' | 'tools' | 'pin' | 'mail' |
         @case ('mail') { <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /> }
         @case ('layers') { <path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5" /> }
         @case ('globe') { <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /> }
+        @case ('terminal') { <rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="m7 9 3 3-3 3m6 0h4" /> }
+        @case ('search') { <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" /> }
+        @case ('copy') { <rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /> }
+        @case ('phone') { <path d="M7 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-2l-5-2-1.4 2a12 12 0 0 1-7.6-7.6L9 8z" /> }
+        @case ('message') { <path d="M20.5 11.5a8.5 8.5 0 0 1-12 7.7L4 20l.8-4.5a8.5 8.5 0 1 1 15.7-4Z" /><path d="M8 11.5h8m-8 3h5" /> }
+        @case ('close') { <path d="m6 6 12 12M18 6 6 18" /> }
       }
     </svg>
   `,

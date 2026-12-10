@@ -4,16 +4,18 @@ export const PROFILE = {
   role: 'Desarrollador de software',
   location: 'Yopal, Casanare',
   email: 'duconguaidia@gmail.com',
+  phone: '+57 323 801 9290',
+  phoneNumber: '+573238019290',
   introduction: 'Desarrollo APIs, aplicaciones web y prototipos IoT desde Yopal. Me interesa resolver necesidades de los Llanos Orientales con tecnología.',
-  biography: 'Estudio Análisis y Desarrollo de Software en el SENA e Ingeniería de Sistemas en Uniremington. Trabajo como analista financiero y soy técnico laboral en Auxiliar de Sistemas Informáticos.',
-  languages: 'Español nativo · Inglés en desarrollo',
+  biography: 'Estudio Análisis y Desarrollo de Software en el SENA e Ingeniería de Sistemas en Uniremington. Soy técnico laboral en Auxiliar de Sistemas Informáticos, con formación en soporte, mantenimiento y redes.',
+  englishLevel: 'Básico',
 } as const;
 
 export const TECHNOLOGIES = [
-  { title: 'Frontend', icon: 'code', items: ['Angular', 'TypeScript', 'JavaScript', 'HTML y CSS', 'Angular Material', 'Chart.js'] },
-  { title: 'Backend y datos', icon: 'database', items: ['Java', 'Python', 'Go', 'NestJS', 'Django REST Framework', 'Beego', 'PostgreSQL', 'MongoDB', 'MySQL'] },
-  { title: 'IoT y electrónica', icon: 'chip', items: ['ESP32', 'PlatformIO', 'MQTT · EMQX Cloud', 'Bots de Telegram', 'HC-SR04', 'DHT11', 'YL-69', 'HC-SR501', 'Servo y relé', 'LCD y OLED', 'Matriz LED 8×8'] },
-  { title: 'Herramientas de trabajo', icon: 'tools', items: ['Git', 'Swagger', 'Postman', 'VS Code', 'Figma', 'draw.io', 'Scrum'] },
+  { title: 'Frontend', icon: 'code', description: 'Interfaces con Angular, formularios reactivos y visualización de datos. También desarrollo sitios con JavaScript, HTML y CSS.', items: ['Angular', 'TypeScript', 'JavaScript', 'HTML y CSS', 'Angular Material', 'Chart.js'], project: 'agrocampo', projectName: 'AgroCampo' },
+  { title: 'Backend y datos', icon: 'database', description: 'APIs REST, servicios de integración y persistencia en bases de datos relacionales y documentales.', items: ['Java', 'Python', 'Go', 'NestJS', 'Django REST Framework', 'Beego', 'PostgreSQL', 'MongoDB', 'MySQL'], project: 'agrocampo', projectName: 'AgroCampo' },
+  { title: 'IoT y electrónica', icon: 'chip', description: 'Prototipos con ESP32 que leen sensores, controlan actuadores y se comunican con una aplicación por MQTT.', items: ['ESP32', 'PlatformIO', 'MQTT · EMQX Cloud', 'Bots de Telegram', 'HC-SR04', 'DHT11', 'YL-69', 'HC-SR501', 'Servo y relé', 'LCD y OLED'], project: 'finca-inteligente', projectName: 'Finca Inteligente' },
+  { title: 'Herramientas de trabajo', icon: 'tools', description: 'Control de versiones con Git, pruebas y documentación de APIs con Postman y Swagger, y diagramas de arquitectura y navegación.', items: ['Git', 'Swagger', 'Postman', 'VS Code', 'Figma', 'draw.io', 'Scrum'], project: 'agrocampo', projectName: 'AgroCampo' },
 ] as const;
 
 export const EDUCATION = [

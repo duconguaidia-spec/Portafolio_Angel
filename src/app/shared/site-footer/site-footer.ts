@@ -16,8 +16,8 @@ import { PROFILE } from '../../data/profile.data';
   styles: `
     footer { border-top: 1px solid var(--line); background: var(--paper); color: var(--muted); }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.5rem; padding-block: 1.6rem; font-size: .88rem; }
-    .footer-divider { margin-inline: .32rem; color: var(--olive); }
-    a { color: var(--forest); text-underline-offset: .2em; }
+    .footer-divider { margin-inline: .32rem; color: var(--accent); }
+    a { color: var(--accent); text-underline-offset: .2em; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
