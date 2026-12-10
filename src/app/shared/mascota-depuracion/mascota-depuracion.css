@@ -1,35 +1,132 @@
 :host {
+  --mascota-ciclo: 13s;
+  --mascota-fase: calc(var(--mascota-ciclo) / 5);
   position: fixed;
   z-index: 4;
   right: max(.7rem, env(safe-area-inset-right));
   bottom: max(.55rem, env(safe-area-inset-bottom));
   width: clamp(3.75rem, 7.5vw, 6rem);
   aspect-ratio: 1;
-  overflow: hidden;
   pointer-events: none;
   filter: drop-shadow(0 3px 4px #0008);
-  animation: mascota-reaccion 10.4s steps(2, end) infinite;
+  animation: mascota-reaccion var(--mascota-ciclo) steps(2, end) infinite;
+}
+
+.mascota-sprite {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
 }
 
 img {
   display: block;
-  width: 400%;
-  max-width: none;
   height: 100%;
   image-rendering: pixelated;
-  animation: mascota-gestos 10.4s steps(1, end) infinite;
+}
+
+.mascota-gestos {
+  width: 400%;
+  max-width: none;
+  animation: mascota-gestos var(--mascota-ciclo) steps(1, end) infinite;
+}
+
+.mascota-pensando {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  animation: mascota-pensamiento var(--mascota-ciclo) steps(1, end) infinite;
+}
+
+.mascota-senal {
+  position: absolute;
+  inset-block-start: -22%;
+  inset-inline-end: 6%;
+  width: 35%;
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: mascota-senal var(--mascota-ciclo) ease-out infinite;
+}
+
+.mascota-senal::before,
+.mascota-senal::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.mascota-advertencia {
+  animation-delay: var(--mascota-fase);
+  filter: drop-shadow(0 0 .25rem #ffc65c75);
+}
+
+.mascota-advertencia::before {
+  background: #ffc65c;
+  clip-path: polygon(
+    43.75% 6.25%, 56.25% 6.25%, 56.25% 18.75%, 62.5% 18.75%,
+    62.5% 31.25%, 68.75% 31.25%, 68.75% 43.75%, 75% 43.75%,
+    75% 56.25%, 81.25% 56.25%, 81.25% 68.75%, 87.5% 68.75%,
+    87.5% 81.25%, 93.75% 81.25%, 93.75% 93.75%, 6.25% 93.75%,
+    6.25% 81.25%, 12.5% 81.25%, 12.5% 68.75%, 18.75% 68.75%,
+    18.75% 56.25%, 25% 56.25%, 25% 43.75%, 31.25% 43.75%,
+    31.25% 31.25%, 37.5% 31.25%, 37.5% 18.75%, 43.75% 18.75%
+  );
+}
+
+.mascota-advertencia::after {
+  inset: 37.5% 43.75% 18.75%;
+  background: linear-gradient(#2b211c 0 57%, transparent 57% 74%, #2b211c 74%);
+}
+
+.mascota-idea {
+  animation-delay: calc(2 * var(--mascota-fase));
+  color: #8cfce6;
+  filter: drop-shadow(0 0 .25rem #70ebd575);
+}
+
+.mascota-idea::before {
+  inset: 14% 23% 0;
+  background: linear-gradient(#ebffb5 0 66%, #8cfce6 66% 78%, #228a85 78% 88%, #8cfce6 88%);
+  clip-path: polygon(
+    25% 0, 75% 0, 75% 10%, 88% 10%, 88% 20%, 100% 20%, 100% 51%,
+    88% 51%, 88% 61%, 75% 61%, 75% 90%, 63% 90%, 63% 100%, 37% 100%,
+    37% 90%, 25% 90%, 25% 61%, 12% 61%, 12% 51%, 0 51%, 0 20%,
+    12% 20%, 12% 10%, 25% 10%
+  );
+}
+
+.mascota-idea::after {
+  background:
+    linear-gradient(currentColor, currentColor) center top / 8% 8% no-repeat,
+    linear-gradient(currentColor, currentColor) left 42% / 12% 8% no-repeat,
+    linear-gradient(currentColor, currentColor) right 42% / 12% 8% no-repeat,
+    linear-gradient(currentColor, currentColor) 14% 10% / 8% 8% no-repeat,
+    linear-gradient(currentColor, currentColor) 86% 10% / 8% 8% no-repeat;
+}
+
+@keyframes mascota-senal {
+  0% { opacity: 0; transform: translateY(4px) scale(.82); }
+  2.5% { opacity: 1; transform: translateY(0) scale(1.08); }
+  4%, 16% { opacity: 1; transform: translateY(0) scale(1); }
+  19%, 100% { opacity: 0; transform: translateY(-3px) scale(.92); }
 }
 
 @keyframes mascota-gestos {
-  0% { transform: translateX(0); }
-  25% { transform: translateX(-25%); }
-  50% { transform: translateX(-50%); }
-  75%, 100% { transform: translateX(-75%); }
+  0% { opacity: 1; transform: translateX(0); }
+  20% { opacity: 1; transform: translateX(-25%); }
+  40% { opacity: 0; transform: translateX(-25%); }
+  60% { opacity: 1; transform: translateX(-50%); }
+  80%, 100% { opacity: 1; transform: translateX(-75%); }
+}
+
+@keyframes mascota-pensamiento {
+  0%, 60%, 100% { opacity: 0; }
+  40% { opacity: 1; }
 }
 
 @keyframes mascota-reaccion {
-  0%, 9%, 19%, 25%, 37%, 50%, 59%, 69%, 75%, 87%, 100% { transform: translateY(0); }
-  6%, 16%, 55%, 65% { transform: translateY(-2px); }
-  29% { transform: translate(-3px, -3px); }
-  80% { transform: translateY(-6px); }
+  0%, 8%, 15%, 20%, 29%, 40%, 60%, 69%, 76%, 80%, 92%, 100% { transform: translateY(0); }
+  5%, 13%, 64%, 74% { transform: translateY(-2px); }
+  23% { transform: translate(-3px, -3px); }
+  84% { transform: translateY(-6px); }
 }
