@@ -1,0 +1,27 @@
+:host {
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+
+span {
+  position: absolute;
+  top: 0;
+  color: #73ddd9;
+  mask-image: linear-gradient(transparent, #000a 65%, #000);
+  font: 600 .78rem/1.2 var(--mono);
+  letter-spacing: .18rem;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  animation: binary-fall linear infinite;
+}
+
+@keyframes binary-fall {
+  from { transform: translateY(-105%); }
+  to { transform: translateY(100dvh); }
+}
+
+@media (max-width: 650px) { span:nth-child(even) { display: none; } }
+@media (prefers-reduced-motion: reduce) { :host { display: none; } }

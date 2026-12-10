@@ -14,16 +14,16 @@
     <figure class="hero-image" [appReveal]="100">
       <div class="window-bar" aria-hidden="true">
         <span class="window-dots"><i></i><i></i><i></i></span>
-        <span><app-icon name="code" /> perfil.ts</span>
+        <span><app-icon name="code" /> {{ terminal.filename }}</span>
       </div>
       <img src="images/estacion-desarrollo.webp" width="1280" height="853" fetchpriority="high"
         alt="Estación de desarrollo con un editor de código y una placa ESP32">
       <figcaption class="code-caption">
-        <code><span class="code-keyword">const</span> enfoque = [<span class="code-values">'Web', 'APIs', 'IoT'</span>];</code>
+        <code><span class="code-keyword">{{ terminal.declaration }}</span>{{ terminal.prefix }}<span class="code-values">{{ terminal.values }}</span>{{ terminal.suffix }}</code>
         <code class="terminal-feed" aria-hidden="true">
-          <span class="terminal-frame"><b>›</b> bootstrapApplication(<em>App</em>);</span>
-          <span class="terminal-frame"><b>›</b> <em>await</em> http.get('/home');</span>
-          <span class="terminal-frame"><b>›</b> mqtt.publish(<em>'telemetria'</em>, datos);</span>
+          @for (command of terminal.commands; track command.highlight) {
+            <span class="terminal-frame"><b>›</b> {{ command.prefix }}<em>{{ command.highlight }}</em>{{ command.suffix }}</span>
+          }
         </code>
       </figcaption>
     </figure>
@@ -49,25 +49,26 @@
     <div class="project-toolbar" [appReveal]="65">
       <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
         @for (filter of filters; track filter) {
-          <button type="button" [attr.aria-pressed]="category() === filter" (click)="category.set(filter)">{{ filter }}</button>
+          <button type="button" [attr.aria-pressed]="category() === filter" (click)="selectCategory(filter)">{{ filter }}</button>
         }
       </div>
       <div class="project-search">
         <app-icon name="search" />
-        <input #projectSearch type="text" aria-label="Buscar por proyecto o tecnología" placeholder="Buscar proyecto o tecnología" [value]="search()" (input)="search.set(projectSearch.value)">
+        <input #projectSearch type="text" aria-label="Buscar por proyecto o tecnología"
+          placeholder="Buscar proyecto o tecnología" [value]="search()" (input)="updateSearch(projectSearch.value)">
         @if (search()) {
-          <button class="icon-button" type="button" aria-label="Limpiar búsqueda" (click)="search.set(''); projectSearch.focus()"><app-icon name="close" /></button>
+          <button class="icon-button" type="button" aria-label="Limpiar búsqueda" (click)="clearSearch(projectSearch)"><app-icon name="close" /></button>
         }
       </div>
     </div>
-    <p class="result-count" role="status" [appReveal]="90">{{ projects().length }} {{ projects().length === 1 ? 'proyecto' : 'proyectos' }}</p>
+    <p class="result-count" role="status" [appReveal]="90">{{ projectCountLabel() }}</p>
     <div class="project-grid">
       @for (project of projects(); track project.id; let index = $index) {
         <app-project-card [project]="project" [appReveal]="(index % 2) * 85" />
       } @empty {
         <div class="empty-state">
           <p>No hay proyectos que coincidan con esta búsqueda.</p>
-          <button class="button button-outline" type="button" (click)="showProjects('Todos'); projectSearch.focus()">Restablecer filtros</button>
+          <button class="button button-outline" type="button" (click)="resetProjectFilters(projectSearch)">Restablecer filtros</button>
         </div>
       }
     </div>
@@ -80,7 +81,7 @@
   <div class="tech-explorer">
     <div class="tech-controls" role="group" aria-label="Áreas de tecnología" [appReveal]="65">
       @for (group of technologies; track group.title) {
-        <button type="button" [attr.aria-pressed]="selected === group" aria-controls="technology-detail" (click)="technology.set(group)">
+        <button type="button" [attr.aria-pressed]="selected === group" aria-controls="technology-detail" (click)="selectTechnology(group)">
           <app-icon [name]="group.icon" /> {{ group.title }}
         </button>
       }

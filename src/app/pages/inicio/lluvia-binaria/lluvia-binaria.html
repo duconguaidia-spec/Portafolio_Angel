@@ -1,0 +1,4 @@
+@for (stream of streams; track stream.left) {
+  <span [style.left.%]="stream.left" [style.animation-duration.s]="stream.speed"
+    [style.animation-delay.s]="stream.delay">{{ stream.bits }}</span>
+}

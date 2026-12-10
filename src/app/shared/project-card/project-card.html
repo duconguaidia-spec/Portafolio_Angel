@@ -13,7 +13,7 @@
     <h3><a [routerLink]="['/proyectos', entry.id]">{{ entry.title }}</a></h3>
     <p>{{ entry.summary }}</p>
     <ul class="tags" aria-label="Tecnologías del proyecto">
-      @for (item of entry.stack.slice(0, entry.cover ? 4 : 3); track item) {
+      @for (item of tags(); track item) {
         <li>{{ item }}</li>
       }
     </ul>

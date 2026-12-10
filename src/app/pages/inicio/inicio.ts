@@ -22,6 +22,18 @@ export class Inicio {
   protected readonly category = signal<ProjectCategory | 'Todos'>('Todos');
   protected readonly search = signal('');
   protected readonly technology = signal<(typeof TECHNOLOGIES)[number]>(TECHNOLOGIES[0]);
+  protected readonly terminal = {
+    filename: 'perfil.ts',
+    declaration: 'const',
+    prefix: ' enfoque = [',
+    values: "'Web', 'APIs', 'IoT'",
+    suffix: '];',
+    commands: [
+      { prefix: 'bootstrapApplication(', highlight: 'App', suffix: ');' },
+      { prefix: '', highlight: 'await', suffix: " http.get('/home');" },
+      { prefix: 'mqtt.publish(', highlight: "'telemetria'", suffix: ', datos);' },
+    ],
+  } as const;
   protected readonly focusAreas = [
     { label: 'Desarrollo full-stack', category: 'Full-stack', icon: 'layers' },
     { label: 'APIs y microservicios', category: 'Backend', icon: 'database' },
@@ -46,9 +58,36 @@ export class Inicio {
     });
   });
 
-  protected showProjects(category: ProjectCategory | 'Todos'): void {
+  protected readonly projectCountLabel = computed(() => {
+    const count = this.projects().length;
+    return `${count} ${count === 1 ? 'proyecto' : 'proyectos'}`;
+  });
+
+  protected selectCategory(category: ProjectCategory | 'Todos'): void {
     this.category.set(category);
-    this.search.set('');
+  }
+
+  protected updateSearch(value: string): void {
+    this.search.set(value);
+  }
+
+  protected clearSearch(input: HTMLInputElement): void {
+    this.updateSearch('');
+    input.focus();
+  }
+
+  protected resetProjectFilters(input: HTMLInputElement): void {
+    this.showProjects('Todos');
+    input.focus();
+  }
+
+  protected selectTechnology(group: (typeof TECHNOLOGIES)[number]): void {
+    this.technology.set(group);
+  }
+
+  protected showProjects(category: ProjectCategory | 'Todos'): void {
+    this.selectCategory(category);
+    this.updateSearch('');
   }
 
   private normalize(value: string): string {
