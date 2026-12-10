@@ -23,12 +23,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-app-root { display: block; }
 a { color: inherit; }
 button, summary, a { -webkit-tap-highlight-color: transparent; }
 img { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-#contenido:focus { outline: none; }
 
 .shell { width: min(100% - clamp(2rem, 7vw, 7rem), 73rem); margin-inline: auto; }
 .section-space { padding-block: clamp(2.65rem, 5.8vw, 5.1rem); }
@@ -45,8 +43,7 @@ h2 { margin: 0; font: 720 clamp(2.15rem, 4.5vw, 3.2rem)/1.05 var(--sans); letter
 .icon-button { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0; border-radius: .4rem; background: transparent; color: var(--muted); cursor: pointer; }
 .icon-button:hover { color: var(--accent); background: var(--accent-surface); }
 
-.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link:focus { position: fixed; top: .7rem; left: .7rem; z-index: 10; padding: .6rem 1rem; background: var(--paper); border-radius: .35rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .reveal-in { animation: portfolio-reveal .58s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms) both; }
 @keyframes portfolio-reveal {

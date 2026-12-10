@@ -10,13 +10,8 @@ import { SiteHeader } from './shared/site-header/site-header';
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader, SiteFooter, MascotaDepuracion],
   host: { '(click)': 'animateClick($event)' },
-  template: `
-    <a class="skip-link" href="#contenido" (click)="$event.preventDefault(); content.focus()">Ir al contenido</a>
-    <app-site-header />
-    <main #content id="contenido" tabindex="-1"><router-outlet /></main>
-    @if (lastSuccessfulNavigation()) { <app-site-footer /> }
-    <app-mascota-depuracion />
-  `,
+  templateUrl: './app.html',
+  styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
@@ -39,6 +34,11 @@ export class App {
       this.navigationAnimation?.cancel();
       this.clickAnimation?.cancel();
     });
+  }
+
+  protected skipToContent(event: MouseEvent, content: HTMLElement): void {
+    event.preventDefault();
+    content.focus();
   }
 
   protected animateClick(event: MouseEvent): void {
