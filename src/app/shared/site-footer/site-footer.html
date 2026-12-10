@@ -1,0 +1,43 @@
+<footer id="contacto" class="site-footer" aria-labelledby="contact-title" tabindex="-1">
+  <div class="shell footer-grid">
+    <div class="footer-contact" appReveal>
+      <h2 id="contact-title">Contacto</h2>
+      <p class="contact-intro">Podemos conversar sobre un proyecto de software, una colaboración o una oportunidad profesional.</p>
+      <address>
+        <ul class="footer-links">
+          <li class="email-row">
+            <a [href]="'mailto:' + profile.email"><app-icon name="mail" /> <span>{{ profile.email }}</span></a>
+            <button class="icon-button" type="button" aria-label="Copiar correo" title="Copiar correo" (click)="copyEmail()"><app-icon name="copy" /></button>
+          </li>
+          <li><a [href]="'tel:' + profile.phoneNumber"><app-icon name="phone" /> {{ profile.phone }}</a></li>
+        </ul>
+        <p class="copy-feedback" role="status">{{ copyStatus() }}</p>
+        <a class="button button-primary" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"><app-icon name="message" /> Abrir WhatsApp</a>
+      </address>
+    </div>
+
+    <div class="footer-identity" [appReveal]="75">
+      <div class="footer-profile">
+        <img src="images/perfil-angel.png" width="192" height="240" alt="" loading="lazy">
+        <div>
+          <p class="footer-name">{{ profile.firstNames }} {{ profile.lastNames }}</p>
+          <p class="footer-role">{{ profile.role }}</p>
+        </div>
+      </div>
+      <p class="footer-location"><app-icon name="pin" /> {{ profile.location }}, Colombia</p>
+    </div>
+
+    <nav aria-labelledby="footer-navigation" [appReveal]="150">
+      <h2 id="footer-navigation">Explorar</h2>
+      <ul class="footer-links">
+        @for (link of links; track link.anchor) {
+          <li><a routerLink="/" [fragment]="link.anchor">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="shell footer-bottom" appReveal>
+    <a class="footer-top" routerLink="/" fragment="inicio"><app-icon name="arrow-up" /> Volver al inicio</a>
+  </div>
+</footer>

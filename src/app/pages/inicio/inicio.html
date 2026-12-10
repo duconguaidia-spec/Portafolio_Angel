@@ -1,3 +1,4 @@
+<app-lluvia-binaria />
 <section id="inicio" class="hero-band" aria-labelledby="hero-title">
   <div class="shell hero">
     <div class="hero-content" appReveal>
@@ -12,13 +13,14 @@
     </div>
     <figure class="hero-image" [appReveal]="100">
       <div class="window-bar" aria-hidden="true">
-        <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span aria-hidden="true"><app-icon name="code" /> perfil.ts</span>
+        <span class="window-dots"><i></i><i></i><i></i></span>
+        <span><app-icon name="code" /> perfil.ts</span>
       </div>
-      <img src="images/estacion-desarrollo.webp" alt="Ilustración de una estación de desarrollo con un editor de código y una placa ESP32" width="1280" height="853" fetchpriority="high">
+      <img src="images/estacion-desarrollo.webp" width="1280" height="853" fetchpriority="high"
+        alt="Estación de desarrollo con un editor de código y una placa ESP32">
       <figcaption class="code-caption">
-        <span class="code-profile"><span class="code-keyword">const</span> enfoque = [<span class="code-values">'Web', 'APIs', 'IoT'</span>];</span>
-        <code id="terminal-feed" class="terminal-feed" aria-hidden="true">
+        <code><span class="code-keyword">const</span> enfoque = [<span class="code-values">'Web', 'APIs', 'IoT'</span>];</code>
+        <code class="terminal-feed" aria-hidden="true">
           <span class="terminal-frame"><b>›</b> bootstrapApplication(<em>App</em>);</span>
           <span class="terminal-frame"><b>›</b> <em>await</em> http.get('/home');</span>
           <span class="terminal-frame"><b>›</b> mqtt.publish(<em>'telemetria'</em>, datos);</span>
@@ -29,7 +31,7 @@
 </section>
 
 <div class="focus-strip">
-  <ul class="shell focus-list" aria-label="Áreas de trabajo">
+  <ul class="shell focus-list" aria-label="Áreas de trabajo" appReveal>
     @for (area of focusAreas; track area.category) {
       <li><a routerLink="/" fragment="proyectos" (click)="showProjects(area.category)"><app-icon [name]="area.icon" /> {{ area.label }}</a></li>
     }
@@ -44,7 +46,7 @@
         <p>Aplicaciones, servicios y prototipos que he desarrollado.</p>
       </div>
     </div>
-    <div class="project-toolbar">
+    <div class="project-toolbar" [appReveal]="65">
       <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
         @for (filter of filters; track filter) {
           <button type="button" [attr.aria-pressed]="category() === filter" (click)="category.set(filter)">{{ filter }}</button>
@@ -58,10 +60,10 @@
         }
       </div>
     </div>
-    <p class="result-count" role="status">{{ projects().length }} {{ projects().length === 1 ? 'proyecto' : 'proyectos' }}</p>
+    <p class="result-count" role="status" [appReveal]="90">{{ projects().length }} {{ projects().length === 1 ? 'proyecto' : 'proyectos' }}</p>
     <div class="project-grid">
       @for (project of projects(); track project.id; let index = $index) {
-        <app-project-card [project]="project" [class.with-cover]="project.cover" [appReveal]="(index % 3) * 75" />
+        <app-project-card [project]="project" [appReveal]="(index % 2) * 85" />
       } @empty {
         <div class="empty-state">
           <p>No hay proyectos que coincidan con esta búsqueda.</p>
@@ -76,7 +78,7 @@
   <h2 id="tech-title" appReveal>Tecnologías</h2>
   @let selected = technology();
   <div class="tech-explorer">
-    <div class="tech-controls" role="group" aria-label="Áreas de tecnología" appReveal>
+    <div class="tech-controls" role="group" aria-label="Áreas de tecnología" [appReveal]="65">
       @for (group of technologies; track group.title) {
         <button type="button" [attr.aria-pressed]="selected === group" aria-controls="technology-detail" (click)="technology.set(group)">
           <app-icon [name]="group.icon" /> {{ group.title }}
@@ -84,7 +86,7 @@
       }
     </div>
     @for (group of [selected]; track group.title) {
-      <article class="tech-detail" id="technology-detail" aria-labelledby="tech-detail-title" appReveal>
+      <article class="tech-detail" id="technology-detail" aria-labelledby="tech-detail-title" [appReveal]="110">
         <h3 id="tech-detail-title">{{ group.title }}</h3>
         <p>{{ group.description }}</p>
         <ul class="tags">
@@ -105,7 +107,7 @@
       <div class="language"><app-icon name="globe" /> Inglés · {{ profile.englishLevel }}</div>
     </div>
     <div class="education">
-      <h3>Formación académica</h3>
+      <h3 appReveal>Formación académica</h3>
       <ol class="education-list">
         @for (entry of education; track entry.title; let first = $first; let index = $index) {
           <li [appReveal]="index * 65">
@@ -125,33 +127,5 @@
         }
       </ol>
     </div>
-  </div>
-</section>
-
-<section id="contacto" class="contact section-space" aria-labelledby="contact-title">
-  <div class="shell contact-inner">
-    <div appReveal>
-      <h2 id="contact-title">Contacto</h2>
-      <p>Podemos conversar sobre un proyecto de software, una colaboración o una oportunidad profesional.</p>
-      <a class="button button-primary" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer"><app-icon name="message" /> Abrir WhatsApp</a>
-    </div>
-    <address class="contact-card" [appReveal]="110">
-      <dl>
-        <div class="contact-row">
-          <span class="contact-icon"><app-icon name="mail" /></span>
-          <div><dt>Correo</dt><dd><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></dd></div>
-          <button class="icon-button" type="button" aria-label="Copiar correo" title="Copiar correo" (click)="copyEmail()"><app-icon name="copy" /></button>
-        </div>
-        <div class="contact-row">
-          <span class="contact-icon"><app-icon name="phone" /></span>
-          <div><dt>Teléfono</dt><dd><a [href]="'tel:' + profile.phoneNumber">{{ profile.phone }}</a></dd></div>
-        </div>
-        <div class="contact-row">
-          <span class="contact-icon"><app-icon name="pin" /></span>
-          <div><dt>Ubicación</dt><dd>{{ profile.location }}, Colombia</dd></div>
-        </div>
-      </dl>
-      <p class="copy-feedback" role="status">{{ copyStatus() }}</p>
-    </address>
   </div>
 </section>

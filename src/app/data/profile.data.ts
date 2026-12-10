@@ -11,6 +11,14 @@ export const PROFILE = {
   englishLevel: 'Básico',
 } as const;
 
+export const WHATSAPP_URL = `https://wa.me/${PROFILE.phoneNumber.slice(1)}`;
+
+export const PORTFOLIO_SECTIONS = [
+  { anchor: 'proyectos', label: 'Proyectos' },
+  { anchor: 'tecnologias', label: 'Tecnologías' },
+  { anchor: 'trayectoria', label: 'Trayectoria' },
+] as const;
+
 export const TECHNOLOGIES = [
   { title: 'Frontend', icon: 'code', description: 'Interfaces con Angular, formularios reactivos y visualización de datos. También desarrollo sitios con JavaScript, HTML y CSS.', items: ['Angular', 'TypeScript', 'JavaScript', 'HTML y CSS', 'Angular Material', 'Chart.js'], project: 'agrocampo', projectName: 'AgroCampo' },
   { title: 'Backend y datos', icon: 'database', description: 'APIs REST, servicios de integración y persistencia en bases de datos relacionales y documentales.', items: ['Java', 'Python', 'Go', 'NestJS', 'Django REST Framework', 'Beego', 'PostgreSQL', 'MongoDB', 'MySQL'], project: 'agrocampo', projectName: 'AgroCampo' },

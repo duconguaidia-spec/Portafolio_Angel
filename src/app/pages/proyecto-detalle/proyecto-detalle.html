@@ -22,19 +22,70 @@
       </figure>
     }
   </header>
-  @if (entry.id === 'agrocampo') { <app-flujo-agrocampo appReveal /> }
-  <div class="detail-sections">
-    @for (section of entry.sections; track section.title; let index = $index) {
-      <section [attr.id]="section.anchor" [appReveal]="(index % 2) * 90">
-        <h2>{{ section.title }}</h2>
-        <p>{{ section.body }}</p>
+
+  @if (entry.resources; as resources) {
+    <nav class="detail-index" aria-label="Secciones de la ficha" appReveal>
+      @for (group of resources; track group.anchor) {
+        <a [routerLink]="['/proyectos', entry.id]" [fragment]="group.anchor">{{ group.title }}</a>
+      }
+      <a [routerLink]="['/proyectos', entry.id]" fragment="funcionamiento">Funcionamiento</a>
+      @if (entry.components) { <a [routerLink]="['/proyectos', entry.id]" fragment="componentes">Componentes</a> }
+      @if (entry.result) { <a [routerLink]="['/proyectos', entry.id]" fragment="demostracion">Demostración</a> }
+    </nav>
+
+    @for (group of resources; track group.anchor) {
+      <section class="detail-block" [id]="group.anchor" [attr.aria-labelledby]="group.anchor + '-titulo'" tabindex="-1">
+        <h2 [id]="group.anchor + '-titulo'" appReveal>{{ group.title }}</h2>
+        <ul class="resource-list">
+          @for (link of group.links; track link.url; let index = $index) {
+            <li [appReveal]="index * 65">
+              <a class="resource-link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+                <span>
+                  <strong>{{ link.title }}</strong>
+                  <span class="resource-description">{{ link.description }}</span>
+                </span>
+                <app-icon name="external-link" />
+              </a>
+            </li>
+          }
+        </ul>
       </section>
     }
-  </div>
+  }
+
+  <section id="funcionamiento" class="detail-block" aria-labelledby="funcionamiento-titulo" tabindex="-1">
+    <h2 id="funcionamiento-titulo" appReveal>Funcionamiento</h2>
+    @if (entry.id === 'agrocampo') { <app-flujo-agrocampo appReveal /> }
+    <div class="detail-sections">
+      @for (section of entry.sections; track section.title; let index = $index) {
+        <div class="detail-card" [attr.id]="section.anchor" [appReveal]="(index % 2) * 90">
+          <h3>{{ section.title }}</h3>
+          <p>{{ section.body }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (entry.components; as components) {
+    <section id="componentes" class="detail-block" aria-labelledby="componentes-titulo" tabindex="-1">
+      <h2 id="componentes-titulo" appReveal>Componentes de la maqueta</h2>
+      <div class="detail-sections">
+        @for (group of components; track group.title; let index = $index) {
+          <div class="detail-card component-group" [appReveal]="(index % 2) * 90">
+            <h3>{{ group.title }}</h3>
+            <ul>
+              @for (item of group.items; track item) { <li>{{ item }}</li> }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
   @if (entry.result; as result) {
-    <section class="project-result" aria-labelledby="project-result-title">
-      <h2 id="project-result-title">{{ result.title }}</h2>
-      <p class="result-description">{{ result.description }}</p>
+    <section id="demostracion" class="detail-block" aria-labelledby="project-result-title" tabindex="-1">
+      <h2 id="project-result-title" appReveal>{{ result.title }}</h2>
+      <p class="result-description" [appReveal]="65">{{ result.description }}</p>
       <figure class="result-figure" appReveal>
         <img [src]="result.image" [alt]="result.imageAlt" width="1800" height="842" loading="lazy">
         <figcaption><a [href]="result.image" target="_blank" rel="noopener">Ver captura a tamaño completo</a></figcaption>
@@ -48,10 +99,10 @@
           </div>
         }
       </dl>
-      <p class="result-note">{{ result.note }}</p>
+      <p class="result-note" appReveal>{{ result.note }}</p>
     </section>
   }
-  <nav class="detail-nav" aria-label="Explorar proyectos">
+  <nav class="detail-nav" aria-label="Explorar proyectos" appReveal>
     <a class="button button-outline" routerLink="/" fragment="proyectos">Ver todos los proyectos</a>
     <a class="button button-primary" [routerLink]="['/proyectos', nextProject().id]">Siguiente · {{ nextProject().title }}</a>
   </nav>

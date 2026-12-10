@@ -4,7 +4,7 @@
       <span class="brand-avatar">
         <img class="brand-mark" src="images/perfil-angel.png" width="192" height="240" alt="">
       </span>
-      <span>Ángel Ducon</span>
+      <span>Angel Santiago Ducon Guaidia</span>
     </a>
     <nav class="header-nav" aria-label="Navegación principal">
       @for (link of links; track link.anchor) {
@@ -14,10 +14,5 @@
       <a class="contact-link" routerLink="/" fragment="contacto" routerLinkActive="active"
         [routerLinkActiveOptions]="activeOptions" ariaCurrentWhenActive="location">Contacto</a>
     </nav>
-    <button class="motion-toggle" type="button" (click)="motion.toggle()"
-      [attr.aria-label]="motion.paused() ? 'Reanudar animaciones' : 'Pausar animaciones'">
-      <app-icon [name]="motion.paused() ? 'play' : 'pause'" />
-      <span>{{ motion.paused() ? 'Reanudar' : 'Pausar' }}</span>
-    </button>
   </div>
 </header>
