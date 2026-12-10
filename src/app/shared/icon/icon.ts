@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName = 'code' | 'database' | 'chip' | 'tools' | 'pin' | 'mail' | 'layers' | 'globe' |
-  'terminal' | 'search' | 'copy' | 'phone' | 'message' | 'close' | 'pause' | 'play';
+  'terminal' | 'search' | 'copy' | 'phone' | 'message' | 'close' | 'arrow-up' | 'arrow-right' | 'external-link';
 
 @Component({
   selector: 'app-icon',
@@ -33,8 +33,9 @@ export type IconName = 'code' | 'database' | 'chip' | 'tools' | 'pin' | 'mail' |
         @case ('phone') { <path d="M7 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-2l-5-2-1.4 2a12 12 0 0 1-7.6-7.6L9 8z" /> }
         @case ('message') { <path d="M20.5 11.5a8.5 8.5 0 0 1-12 7.7L4 20l.8-4.5a8.5 8.5 0 1 1 15.7-4Z" /><path d="M8 11.5h8m-8 3h5" /> }
         @case ('close') { <path d="m6 6 12 12M18 6 6 18" /> }
-        @case ('pause') { <path d="M9 5v14m6-14v14" stroke-width="2.4" /> }
-        @case ('play') { <path d="m8 5 11 7-11 7z" /> }
+        @case ('arrow-up') { <path d="M12 20V4m-6 6 6-6 6 6" /> }
+        @case ('arrow-right') { <path d="M4 12h16m-6-6 6 6-6 6" /> }
+        @case ('external-link') { <path d="M13 5h6v6m0-6-9 9M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" /> }
       }
     </svg>
   `,

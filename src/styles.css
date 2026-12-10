@@ -48,18 +48,15 @@ h2 { margin: 0; font: 720 clamp(2.15rem, 4.5vw, 3.2rem)/1.05 var(--sans); letter
 .sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link:focus { position: fixed; top: .7rem; left: .7rem; z-index: 10; padding: .6rem 1rem; background: var(--paper); border-radius: .35rem; }
 
-.reveal-in { animation: portfolio-reveal .62s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms) both; }
+.reveal-in { animation: portfolio-reveal .58s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms) both; }
 @keyframes portfolio-reveal {
-  from { opacity: .32; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
-.motion-paused { --hover-lift: 0px; --cover-scale: 1; }
-.motion-paused *, .motion-paused *::before, .motion-paused *::after {
-  animation-play-state: paused !important;
-  transition: none !important;
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending:not(:focus-within) { opacity: 0; pointer-events: none; }
 }
-.motion-paused .reveal-in { animation: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --hover-lift: 0px; --cover-scale: 1; }

@@ -1,0 +1,35 @@
+:host {
+  position: fixed;
+  z-index: 4;
+  right: max(.7rem, env(safe-area-inset-right));
+  bottom: max(.55rem, env(safe-area-inset-bottom));
+  width: clamp(3.75rem, 7.5vw, 6rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px #0008);
+  animation: mascota-reaccion 10.4s steps(2, end) infinite;
+}
+
+img {
+  display: block;
+  width: 400%;
+  max-width: none;
+  height: 100%;
+  image-rendering: pixelated;
+  animation: mascota-gestos 10.4s steps(1, end) infinite;
+}
+
+@keyframes mascota-gestos {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-25%); }
+  50% { transform: translateX(-50%); }
+  75%, 100% { transform: translateX(-75%); }
+}
+
+@keyframes mascota-reaccion {
+  0%, 9%, 19%, 25%, 37%, 50%, 59%, 69%, 75%, 87%, 100% { transform: translateY(0); }
+  6%, 16%, 55%, 65% { transform: translateY(-2px); }
+  29% { transform: translate(-3px, -3px); }
+  80% { transform: translateY(-6px); }
+}

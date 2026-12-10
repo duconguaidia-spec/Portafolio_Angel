@@ -5,10 +5,11 @@ import { PROJECT_CATEGORIES, PROJECTS, ProjectCategory } from '../../data/projec
 import { Icon } from '../../shared/icon/icon';
 import { Reveal } from '../../shared/motion/reveal';
 import { ProjectCard } from '../../shared/project-card/project-card';
+import { LluviaBinaria } from './lluvia-binaria/lluvia-binaria';
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink, Icon, ProjectCard, Reveal],
+  imports: [RouterLink, Icon, ProjectCard, Reveal, LluviaBinaria],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,8 +22,6 @@ export class Inicio {
   protected readonly category = signal<ProjectCategory | 'Todos'>('Todos');
   protected readonly search = signal('');
   protected readonly technology = signal<(typeof TECHNOLOGIES)[number]>(TECHNOLOGIES[0]);
-  protected readonly copyStatus = signal('');
-  protected readonly whatsappUrl = `https://wa.me/${PROFILE.phoneNumber.slice(1)}`;
   protected readonly focusAreas = [
     { label: 'Desarrollo full-stack', category: 'Full-stack', icon: 'layers' },
     { label: 'APIs y microservicios', category: 'Backend', icon: 'database' },
@@ -40,6 +39,8 @@ export class Inicio {
       const content = this.normalize([
         project.title, project.subtitle, project.summary, ...categories, ...project.stack,
         ...project.sections.map((section) => `${section.title} ${section.body}`),
+        ...(project.resources?.flatMap((group) => group.links.map((link) => link.title)) ?? []),
+        ...(project.components?.flatMap((group) => group.items) ?? []),
       ].join(' '));
       return terms.every((term) => content.includes(term));
     });
@@ -48,16 +49,6 @@ export class Inicio {
   protected showProjects(category: ProjectCategory | 'Todos'): void {
     this.category.set(category);
     this.search.set('');
-  }
-
-  protected async copyEmail(): Promise<void> {
-    this.copyStatus.set('');
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      this.copyStatus.set('Correo copiado.');
-    } catch {
-      this.copyStatus.set('No se pudo copiar. Puedes seleccionar la dirección o usar el enlace de correo.');
-    }
   }
 
   private normalize(value: string): string {

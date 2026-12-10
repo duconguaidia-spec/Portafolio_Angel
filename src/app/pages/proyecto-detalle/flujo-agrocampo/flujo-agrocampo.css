@@ -1,7 +1,7 @@
 :host { display: block; margin-bottom: 1.5rem; }
 .flow { padding: clamp(1rem, 3vw, 1.55rem); border: 1px solid var(--line); border-radius: .7rem; background: var(--section); }
 .flow-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem 1.25rem; }
-.flow-heading h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); }
+.flow-heading h3 { margin: 0; font: 720 clamp(1.55rem, 3vw, 2.1rem)/1.15 var(--sans); letter-spacing: -.035em; }
 .flow-heading p { margin: .38rem 0 0; color: var(--muted); }
 .flow-steps { --node-gap: 1.45rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--node-gap); padding: 0; margin: 1rem 0; list-style: none; }
 .flow-steps li { position: relative; min-width: 0; }
