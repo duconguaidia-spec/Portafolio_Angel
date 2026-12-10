@@ -15,6 +15,14 @@ Abre <http://localhost:4200>. Si usas el CLI incluido en el proyecto, ejecuta `n
 
 Para generar la compilación de producción, ejecuta `npm run build`. El resultado queda en `dist/portafolio-angel/browser`.
 
+## Publicar en GitHub Pages
+
+1. Abre [Settings → Pages](https://github.com/duconguaidia-spec/Portafolio_Angel/settings/pages) y selecciona **GitHub Actions** en **Build and deployment → Source**.
+2. Sube tus cambios y fusiónalos a `develop`. El flujo `Publicar portafolio` compila y publica el sitio con cada cambio en esa rama. Si el entorno `github-pages` tiene una regla de ramas, autoriza `develop` en **Settings → Environments**.
+3. En la pestaña **Actions**, abre la ejecución de `Publicar portafolio`. El trabajo de publicación muestra el enlace del sitio.
+
+La compilación de GitHub Pages usa la ruta del repositorio para cargar las imágenes y los archivos de Angular. Las fichas usan rutas con `#` para que también abran al recargar o compartir el enlace. Para probar esa compilación en local, ejecuta `npm run build -- --configuration=github-pages --base-href=/Portafolio_Angel/`.
+
 ## Organización
 
 - `src/app/pages/` contiene la página de inicio y la ficha de proyecto.

@@ -20,6 +20,10 @@
           },
           "configurations": {
             "production": { "outputHashing": "all" },
+            "github-pages": {
+              "outputHashing": "all",
+              "define": { "USE_HASH_ROUTING": "true" }
+            },
             "development": { "optimization": false, "sourceMap": true }
           },
           "defaultConfiguration": "production"
